@@ -1,0 +1,60 @@
+:80 {
+    root * /srv
+
+    # Serve prerendered static files; return a genuine 404 if the file
+    # doesn't exist. Do not fall back to index.html.
+    file_server
+
+    # TanStack Start prerender writes /foo/index.html.
+    # Try both variants so clean URLs work, but stop there.
+    try_files {path} {path}.html {path}/index.html
+
+    # Prevent 404 (and other error) responses from being cached by
+    # browsers or intermediate proxies.
+    handle_errors {
+        header Cache-Control "no-store"
+        respond "{err.status_code} {err.status_text}" {err.status_code}
+    }
+
+    # Cache immutable versioned OnlyOffice assets (1 year)
+    @onlyoffice_versioned {
+        path /v*-*/*
+    }
+    header @onlyoffice_versioned Cache-Control "public, max-age=31556952, immutable"
+
+    # Cache versioned blank document templates (1 year)
+    @blank_documents {
+        path /blank/*
+    }
+    header @blank_documents Cache-Control "public, max-age=31556952, immutable"
+
+    # HTML should never be cached aggressively, otherwise a stale shell can
+    # reference removed hashed JS assets and the page appears non-interactive.
+    @html_shell {
+        path /
+        path /about
+        path /template
+        path /settings
+        path /editor
+        path /open
+        path *.html
+    }
+    header @html_shell Cache-Control "no-store"
+
+    @app_manifest path /manifest.webmanifest
+    header @app_manifest Cache-Control "no-cache"
+
+    # Brotli-encoded x2t wasm
+    @x2t_wasm {
+        path /x2t/x2t.wasm
+    }
+    header @x2t_wasm Content-Encoding br
+
+    # Brotli-encoded x2t versioned bundles
+    @x2t_suffix {
+        path /x2t-*
+        path /x2t-*/*
+    }
+    header @x2t_suffix Content-Encoding br
+    header @x2t_suffix Cache-Control "public, max-age=31556952, immutable"
+}
