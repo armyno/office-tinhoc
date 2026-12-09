@@ -12,7 +12,7 @@ export function AboutView() {
     <div className="max-w-3xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <header className="flex flex-col gap-5 rounded-2xl border border-border/80 bg-muted/40 p-6 sm:flex-row sm:items-center sm:p-7 dark:bg-white/[0.03]">
         <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-border/80 bg-white shadow-xs dark:bg-white/[0.05]">
-          <Logo className="h-10 w-10" />
+          
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -50,7 +50,7 @@ export function AboutView() {
           </div>
           <div className="pt-5">
             <a
-              href="https://github.com/baotlake/office-website"
+              href="https://github.com/armyno/office-tinhoc"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
