@@ -37,7 +37,6 @@
 ### 🌍 Where to Use It
 
 - **[office.tinhoc.io.vn](https://office.tinhoc.io.vn/)**: recommended worldwide.
-- **[o.tinhoc.io.vn](https://o.tinhoc.io.vn/)**: faster in the Asia-Pacific region (China, Japan, Singapore and nearby).
 
 ## ✨ Highlights
 
